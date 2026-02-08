@@ -1,0 +1,9 @@
+pkgout: ./ # 输出的lpk包的位置
+icon: ./icon.png   # 图标文件的位置
+
+compose_override:
+  services:
+    docker-socket:
+      volumes:
+        - /lzcsys/lib/haproxy/server-state:/var/lib/haproxy/server-state        
+        - /lzcsys/run/lzc-docker/docker.sock:/var/run/docker.sock

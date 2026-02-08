@@ -1,0 +1,36 @@
+{
+  "name": "Docker Port Viewer",
+  "package": "xyz.mxue.dockerportviewer",
+  "description": "Docker 端口查看器",
+  "homepage": "https://github.com/hollowpnt92/docker-port-viewer",
+  "author": "hollowpnt92",
+  "app_features": [],
+  "subdomain": "dockerportviewer",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "docker-port-viewer_3003_80": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_tecnativa_docker-socket-proxy": {
+    "originalImage": "tecnativa/docker-socket-proxy",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/tecnativa/docker-socket-proxy:2f92c6e85a1199b3",
+    "timestamp": "2025-04-22T11:51:09.058Z"
+  },
+  "docker-socket_volume_/var/run/docker.sock_action": "emptyDir",
+  "docker-socket_volume_/var/run/docker.sock_location": "app_data",
+  "image_hollowpnt_docker-port-viewer_latest": {
+    "originalImage": "hollowpnt/docker-port-viewer:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/hollowpnt/docker-port-viewer:9d584a45c9f52385",
+    "timestamp": "2025-04-22T11:52:16.537Z"
+  }
+}

@@ -1,0 +1,28 @@
+lzc-sdk-version: "0.1"
+name: Docker Port Viewer
+package: xyz.mxue.dockerportviewer
+version: 0.0.1
+description: Docker 端口查看器
+homepage: https://github.com/hollowpnt92/docker-port-viewer
+author: hollowpnt92
+application:
+  subdomain: dockerportviewer
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://docker-port-viewer.xyz.mxue.dockerportviewer.lzcapp:80/
+services:
+  docker-socket:
+    image: registry.lazycat.cloud/mxuexxmy/tecnativa/docker-socket-proxy:2f92c6e85a1199b3
+    environment:
+      - CONTAINERS=1
+      - POST=0
+      - PUT=0
+      - DELETE=0
+    binds:
+      - /lzcapp/var/docker.sock:/var/run/docker.sock
+  docker-port-viewer:
+    image: registry.lazycat.cloud/mxuexxmy/hollowpnt/docker-port-viewer:9d584a45c9f52385
